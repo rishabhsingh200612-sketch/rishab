@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff4e8b,#ff6ec7);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+text-align:center;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+width:90%;
+max-width:420px;
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+animation:zoomIn 0.8s ease;
+}
+
+@keyframes zoomIn{
+from{transform:scale(0) rotate(-10deg); opacity:0;}
+to{transform:scale(1) rotate(0); opacity:1;}
+}
+
+button{
+margin:10px;
+padding:10px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.2);
+}
+
+.yes{background:white;color:#ff4e8b;}
+.no{background:black;color:white;}
+
+img{
+margin-top:20px;
+width:200px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="screen">
+<h2>Hey 😊 Kya haal hai?</h2>
+<button onclick="nextPage()">Badhiya 😎</button>
+<button onclick="nextPage()">Thik Thak 🙂</button>
+</div>
+
+<script>
+
+/* Floating Hearts */
+function createHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* Next Pages */
+function nextPage(){
+document.getElementById("screen").innerHTML=`
+<h2>Main apko apne dil ki baat batana chahta hu 💌</h2>
+<button onclick="proposal()">Bolo ❤️</button>
+<button onclick="forceBol()">Mat bolo 😅</button>
+`;
+}
+
+function forceBol(){
+document.getElementById("screen").innerHTML=`
+<h2>Accha baba bolta hu 😄</h2>
+<button onclick="proposal()">Theek hai bolo ❤️</button>
+`;
+}
+
+/* Proposal Logic */
+let noCount=0;
+
+const proposals=[
+{ text:"🌹 Phool lekar aaya hu...", gif:"https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"},
+{ text:"🎵 Tumhare liye gaana gaa raha hu...", gif:"https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"},
+{ text:"💌 Love letter likh kar laaya hu...", gif:"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"},
+{ text:"💍 Ghutno pe baith kar propose karta hu...", gif:"https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif"},
+{ text:"🥺 Puppy eyes se request kar raha hu...", gif:"https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif"}
+];
+
+function proposal(){
+document.getElementById("screen").innerHTML=`
+<h2>Will You Be My Valentine? 💖</h2>
+<div id="proposalBox"></div>
+<button class="yes" onclick="finalYes()">Yes ❤️</button>
+<button class="no" onclick="nextProposal()">No 😅</button>
+`;
+}
+
+function nextProposal(){
+let p=proposals[noCount % proposals.length];
+document.getElementById("proposalBox").innerHTML=`
+<h3>${p.text}</h3>
+<img src="${p.gif}">
+`;
+noCount++;
+}
+
+function finalYes(){
+document.getElementById("screen").innerHTML=`
+<h2>Love You Too 😘❤️</h2>
+<h3>Mai to janta hi tha tum mujhse pyaar karti ho 😎</h3>
+<h3>Itna sharif aur handsome ladka tumhe kaha milega 😉🔥</h3>
+<img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+`;
+}
+
+</script>
+
+</body>
+</html>
